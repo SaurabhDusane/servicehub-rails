@@ -9,6 +9,7 @@ require "faker"
 require "shoulda/matchers"
 require "capybara/rspec"
 require "webmock/rspec"
+require "pundit/rspec"
 
 WebMock.disable_net_connect!(allow_localhost: true)
 
@@ -30,6 +31,7 @@ RSpec.configure do |config|
   config.include Devise::Test::IntegrationHelpers, type: :request
   config.include Devise::Test::IntegrationHelpers, type: :system
   config.include ActiveSupport::Testing::TimeHelpers
+  config.after { travel_back }
 end
 
 Shoulda::Matchers.configure do |config|

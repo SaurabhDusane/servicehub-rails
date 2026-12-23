@@ -7,6 +7,7 @@ RSpec.describe Review, type: :model do
   end
 
   it "only allows reviews for completed bookings" do
+    travel_to Time.utc(2026, 1, 5, 10) # Monday, so 2 days on is inside working hours
     booking = create(:booking, status: :pending, start_time: 2.days.from_now, end_time: 2.days.from_now + 1.hour)
     review = Review.new(booking: booking, customer: booking.customer, provider_profile: booking.provider_profile, rating: 5, body: "ok")
     expect(review).not_to be_valid

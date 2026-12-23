@@ -12,13 +12,17 @@ RSpec.describe Booking, type: :model do
     expect(booking).not_to be_valid
   end
 
+  # Providers in these specs work Monday to Friday, 09:00 to 17:00 UTC, so the
+  # clock is pinned to keep "3 days from now" inside those hours.
   describe "#cancellable_by_customer?" do
     it "is true when outside the cutoff" do
+      travel_to Time.utc(2026, 1, 5, 10) # Monday
       booking = create(:booking, status: :confirmed, start_time: 3.days.from_now, end_time: 3.days.from_now + 1.hour)
       expect(booking.cancellable_by_customer?).to be true
     end
 
     it "is false within the cutoff window" do
+      travel_to Time.utc(2026, 1, 5, 22) # Monday night, so 12 hours on is Tuesday 10:00
       provider = create(:provider_profile, cancellation_cutoff_hours: 48)
       service  = create(:service, provider_profile: provider)
       start_t  = Time.current + 12.hours
