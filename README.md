@@ -49,14 +49,17 @@ bin/dev                # runs web + tailwind watcher + sidekiq via foreman
 ## Running tests
 
 ```bash
+RAILS_ENV=test bin/rails db:test:prepare tailwindcss:build   # first run, or after a schema change
 bundle exec rspec
 ```
+
+Needs a local PostgreSQL. The same steps run on every push through GitHub Actions.
 
 Covered:
 
 - `spec/models/*` — validations, enums, computed fields
 - `spec/policies/booking_policy_spec.rb` — Pundit authorization
-- `spec/services/bookings/creator_spec.rb` — double-booking prevention, approval vs instant flows
+- `spec/services/bookings/creator_spec.rb` — double-booking prevention (including the database rule on its own), approval vs instant flows
 - `spec/services/availability/checker_spec.rb` — weekly windows, overlap detection
 - `spec/requests/*` — end-to-end routes
 - `spec/jobs/booking_reminder_scheduler_job_spec.rb` — background job behavior

@@ -2,6 +2,7 @@ require "rails_helper"
 
 RSpec.describe BookingReminderSchedulerJob, type: :job do
   it "enqueues reminder emails for confirmed bookings within 24h" do
+    travel_to Time.utc(2026, 1, 5, 10) # Monday, so 2 hours on is inside working hours
     provider = create(:provider_profile)
     service  = create(:service, provider_profile: provider)
     t = 2.hours.from_now
